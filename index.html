@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elite Plumbing Services | Palm Harbor, FL — 24/7 Plumbing Experts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #0d47a1;
+      --primary-mid: #1565c0;
+      --primary-light: #1976d2;
+      --accent: #ffc107;
+      --accent-dark: #f9a825;
+      --white: #ffffff;
+      --off-white: #f4f7fc;
+      --text: #0d1b2e;
+      --text-light: #4a5568;
+      --border: #dce8f5;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Open Sans', sans-serif; color: var(--text); background: var(--white); }
+
+    /* BANNER */
+    .top-banner {
+      background: var(--primary); color: white; text-align: center;
+      padding: 10px 5%; font-size: 0.85rem; font-weight: 600;
+      display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
+    }
+    .top-banner .badge {
+      background: var(--accent); color: var(--primary); padding: 3px 12px;
+      border-radius: 12px; font-size: 0.78rem; font-weight: 800;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--white); border-bottom: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 68px;
+    }
+    .nav-logo { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1.3rem; color: var(--primary); text-decoration: none; }
+    .nav-logo span { color: var(--accent-dark); }
+    .nav-right { display: flex; align-items: center; gap: 16px; }
+    .nav-phone { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1rem; color: var(--primary); text-decoration: none; }
+    .nav-cta {
+      background: var(--accent); color: var(--primary); font-family: 'Nunito', sans-serif;
+      font-weight: 800; font-size: 0.9rem; padding: 10px 22px; border-radius: 6px;
+      text-decoration: none; transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--accent-dark); }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(160deg, #0d47a1 0%, #1565c0 50%, #0a3d91 100%);
+      padding: 80px 5% 70px; display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; min-height: 90vh;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 70% 50%, rgba(255,193,7,0.1) 0%, transparent 60%);
+    }
+    .hero-inner { max-width: 700px; text-align: center; position: relative; z-index: 1; }
+    .hero-available {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+      color: #fff; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.85rem;
+      padding: 8px 20px; border-radius: 30px; margin-bottom: 28px;
+    }
+    .pulse {
+      width: 10px; height: 10px; background: #4caf50; border-radius: 50%;
+      animation: pulse 1.5s infinite; flex-shrink: 0;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(76,175,80,0.6); }
+      50% { box-shadow: 0 0 0 8px rgba(76,175,80,0); }
+    }
+    .hero h1 {
+      font-family: 'Nunito', sans-serif; font-weight: 900; font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+      color: white; line-height: 1.15; margin-bottom: 20px;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero p { font-size: 1.1rem; color: rgba(255,255,255,0.85); line-height: 1.7; margin-bottom: 36px; }
+    .hero-cta-group { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .btn-primary {
+      display: inline-block; background: var(--accent); color: var(--primary);
+      font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1.1rem;
+      padding: 18px 44px; border-radius: 8px; text-decoration: none;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.25); transition: transform 0.2s, box-shadow 0.2s;
+      letter-spacing: 0.3px;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(0,0,0,0.3); }
+    .hero-promise { font-size: 0.85rem; color: rgba(255,255,255,0.65); }
+    .hero-trust {
+      display: flex; justify-content: center; gap: 30px; margin-top: 56px; flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.1); padding: 10px 18px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .trust-item .ti-icon { font-size: 1.3rem; }
+    .trust-item span { font-size: 0.85rem; color: rgba(255,255,255,0.9); font-weight: 600; font-family: 'Nunito', sans-serif; }
+
+    /* SERVICES */
+    .services { background: var(--off-white); padding: 80px 5%; }
+    .services-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label { font-family: 'Nunito', sans-serif; font-size: 0.78rem; font-weight: 800; color: var(--primary); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px; }
+    .section-title { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: clamp(1.6rem, 3vw, 2.3rem); color: var(--text); line-height: 1.2; margin-bottom: 14px; }
+    .section-sub { font-size: 1rem; color: var(--text-light); line-height: 1.7; max-width: 580px; margin-bottom: 44px; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+    .service-card {
+      background: var(--white); border-radius: 14px; padding: 30px 26px;
+      border: 1.5px solid var(--border); display: flex; align-items: flex-start; gap: 18px;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .service-card:hover { transform: translateY(-3px); box-shadow: 0 10px 40px rgba(13,71,161,0.1); border-color: var(--primary-light); }
+    .sc-icon {
+      width: 54px; height: 54px; background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; flex-shrink: 0;
+    }
+    .sc-body h3 { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1.05rem; margin-bottom: 6px; color: var(--text); }
+    .sc-body p { font-size: 0.88rem; color: var(--text-light); line-height: 1.6; }
+
+    /* ABOUT */
+    .about { padding: 80px 5%; max-width: 1100px; margin: 0 auto; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 60px; align-items: center; }
+    .about-card {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%);
+      border-radius: 20px; padding: 48px 40px; color: white;
+    }
+    .about-card .big-num { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 4rem; color: var(--accent); line-height: 1; margin-bottom: 8px; }
+    .about-card h3 { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1.4rem; margin-bottom: 12px; }
+    .about-card p { opacity: 0.85; font-size: 0.95rem; line-height: 1.7; margin-bottom: 24px; }
+    .cert-badges { display: flex; flex-wrap: wrap; gap: 10px; }
+    .cert-badge {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+      padding: 7px 14px; border-radius: 20px; font-size: 0.82rem; font-weight: 700;
+      font-family: 'Nunito', sans-serif;
+    }
+    .usp-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+    .usp-list li {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 18px 20px; background: var(--off-white); border-radius: 12px;
+      border-left: 4px solid var(--accent);
+    }
+    .usp-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 1px; }
+    .usp-list li strong { display: block; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.95rem; margin-bottom: 3px; color: var(--text); }
+    .usp-list li span { font-size: 0.875rem; color: var(--text-light); line-height: 1.5; }
+
+    /* CONTACT */
+    .contact { background: var(--primary); padding: 80px 5%; }
+    .contact .section-label { color: var(--accent); }
+    .contact .section-title { color: white; }
+    .contact .section-sub { color: rgba(255,255,255,0.8); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 50px; max-width: 1100px; margin: 0 auto; align-items: start; }
+    .emergency-box {
+      background: var(--accent); border-radius: 16px; padding: 30px; margin-bottom: 20px; text-align: center;
+    }
+    .emergency-box .em-icon { font-size: 2.5rem; margin-bottom: 8px; }
+    .emergency-box h3 { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1.3rem; color: var(--primary); margin-bottom: 8px; }
+    .emergency-box .em-phone { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1.8rem; color: var(--primary); text-decoration: none; display: block; }
+    .emergency-box p { font-size: 0.85rem; color: var(--primary-mid); margin-top: 6px; font-weight: 600; }
+    .contact-details { display: flex; flex-direction: column; gap: 14px; }
+    .cd-item {
+      display: flex; align-items: center; gap: 12px;
+      background: rgba(255,255,255,0.1); padding: 14px 18px; border-radius: 10px;
+    }
+    .cd-item span { color: rgba(255,255,255,0.9); font-size: 0.9rem; }
+    .contact-form { background: white; border-radius: 18px; padding: 36px; }
+    .contact-form h3 { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1.25rem; margin-bottom: 22px; color: var(--text); }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 8px;
+      font-family: 'Open Sans', sans-serif; font-size: 0.9rem; color: var(--text);
+      transition: border-color 0.2s; background: var(--off-white);
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none; border-color: var(--primary); background: white;
+    }
+    .form-group textarea { resize: vertical; min-height: 85px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-submit {
+      width: 100%; background: var(--accent); color: var(--primary); border: none;
+      font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1rem;
+      padding: 14px; border-radius: 8px; cursor: pointer; transition: background 0.2s;
+    }
+    .form-submit:hover { background: var(--accent-dark); }
+
+    /* FOOTER */
+    footer {
+      background: #071330; color: rgba(255,255,255,0.55); text-align: center;
+      padding: 26px 5%; font-size: 0.85rem;
+    }
+    footer strong { color: rgba(255,255,255,0.9); }
+
+    @media (max-width: 768px) {
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .nav-phone { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="top-banner">
+  <span class="badge">24/7</span>
+  <span>Emergency plumbing available now — including nights, weekends &amp; holidays</span>
+</div>
+
+<nav>
+  <a href="#" class="nav-logo">Elite <span>Plumbing</span> Services</a>
+  <div class="nav-right">
+    <a href="mailto:mike@eliteplumbing.net" class="nav-phone">mike@eliteplumbing.net</a>
+    <a href="#contact" class="nav-cta">Call Us Now</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-available">
+      <span class="pulse"></span>
+      Available Right Now — 24/7/365
+    </div>
+    <h1>Day or Night,<br/><em>Elite Is There.</em><br/>Palm Harbor's 24/7 Plumbing Experts.</h1>
+    <p>From burst pipes at 2am to full home re-plumbing, the family-owned team at Elite Plumbing Services has been Pinellas County's most trusted plumbers for years. We're always on call — because plumbing emergencies don't wait.</p>
+    <div class="hero-cta-group">
+      <a href="#contact" class="btn-primary">Call Now — We're Available 24/7</a>
+      <p class="hero-promise">Fast response. Honest pricing. No surprise fees.</p>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item"><span class="ti-icon">🏠</span><span>Family-Owned Since Day One</span></div>
+      <div class="trust-item"><span class="ti-icon">🌙</span><span>24/7 Including Holidays</span></div>
+      <div class="trust-item"><span class="ti-icon">🏅</span><span>Rheem &amp; AO Smith Certified</span></div>
+      <div class="trust-item"><span class="ti-icon">📍</span><span>Pinellas County Local</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="section-label">Our Services</div>
+    <h2 class="section-title">Everything Your Home Needs,<br/>Whenever You Need It</h2>
+    <p class="section-sub">From everyday repairs to whole-home plumbing systems, we handle it all with the same family-owned care and certified expertise.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="sc-icon">🚨</div>
+        <div class="sc-body">
+          <h3>24/7 Emergency Plumbing</h3>
+          <p>Burst pipes, major leaks, no water — we're dispatching within minutes. Day or night, weekday or holiday, we're always on the line.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="sc-icon">💧</div>
+        <div class="sc-body">
+          <h3>Water Softeners</h3>
+          <p>Florida's hard water is tough on pipes and appliances. We install and service all major water softener brands with expert precision.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="sc-icon">🔧</div>
+        <div class="sc-body">
+          <h3>Drain Cleaning</h3>
+          <p>Slow drains, stubborn clogs, recurring blockages — we clear them fast and get to the root cause so they don't come back.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="sc-icon">🔥</div>
+        <div class="sc-body">
+          <h3>Water Heaters</h3>
+          <p>Rheem and AO Smith certified installation and repair. Tank, tankless, gas, or electric — we'll recommend the right system for your home.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="sc-icon">🛠️</div>
+        <div class="sc-body">
+          <h3>Plumbing Repairs</h3>
+          <p>Leaky faucets, running toilets, broken fixtures, slab leaks — we diagnose accurately and repair right the first time.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="sc-icon">🏡</div>
+        <div class="sc-body">
+          <h3>Whole-House Re-Plumbing</h3>
+          <p>Old pipes causing problems throughout your home? We handle complete re-plumbing projects efficiently and with minimal disruption.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="padding: 80px 5%;">
+  <div class="about">
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="big-num">24/7</div>
+        <h3>Always Here for Pinellas County</h3>
+        <p>Elite Plumbing Services is a family-owned business right here in Palm Harbor. We've built our reputation on showing up — on time, every time, even when it's 2am on Christmas.</p>
+        <p>We're not a franchise. When you call Elite, you get our team — people who live and work in this community and stand behind every job we do.</p>
+        <div class="cert-badges">
+          <span class="cert-badge">✓ Rheem Certified</span>
+          <span class="cert-badge">✓ AO Smith Certified</span>
+          <span class="cert-badge">✓ Family-Owned</span>
+          <span class="cert-badge">✓ Pinellas County Local</span>
+        </div>
+      </div>
+      <ul class="usp-list">
+        <li>
+          <span class="usp-icon">🌙</span>
+          <div>
+            <strong>24/7 — Including Holidays</strong>
+            <span>Christmas Eve, New Year's, Thanksgiving. Plumbing emergencies don't take days off, and neither do we. We're always available.</span>
+          </div>
+        </li>
+        <li>
+          <span class="usp-icon">🏠</span>
+          <div>
+            <strong>Locally Family-Owned</strong>
+            <span>We're your neighbors in Pinellas County. We care about our community's homes the same way we care about our own.</span>
+          </div>
+        </li>
+        <li>
+          <span class="usp-icon">🏅</span>
+          <div>
+            <strong>Rheem &amp; AO Smith Certified</strong>
+            <span>Our technicians hold manufacturer certifications — meaning you get factory-trained expertise on your water heater or softener installation.</span>
+          </div>
+        </li>
+        <li>
+          <span class="usp-icon">💬</span>
+          <div>
+            <strong>Transparent, Honest Pricing</strong>
+            <span>We explain what's needed and why before we start. No hidden fees, no inflated emergency rates. Just fair, honest plumbing service.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div style="max-width:1100px; margin:0 auto 40px; text-align:center;">
+    <div class="section-label">Contact Us</div>
+    <h2 class="section-title">We're Ready When You Are</h2>
+    <p class="section-sub" style="max-width:500px; margin:0 auto;">Whether it's an emergency or you'd just like a quote, reach out — we'll respond fast.</p>
+  </div>
+  <div class="contact-grid">
+    <div>
+      <div class="emergency-box">
+        <div class="em-icon">📞</div>
+        <h3>Emergency? Call Now.</h3>
+        <a href="mailto:mike@eliteplumbing.net" class="em-phone">mike@eliteplumbing.net</a>
+        <p>Available 24/7 — including nights &amp; holidays</p>
+      </div>
+      <div class="contact-details">
+        <div class="cd-item"><span>📍</span><span>19 Lake Shore Dr, Palm Harbor FL 34684</span></div>
+        <div class="cd-item"><span>🕐</span><span>24 Hours, 7 Days a Week</span></div>
+        <div class="cd-item"><span>📧</span><span>mike@eliteplumbing.net</span></div>
+        <div class="cd-item"><span>🗺️</span><span>Serving all of Pinellas County: Oldsmar, Tarpon Springs, Dunedin &amp; more</span></div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3>Request Service or a Free Quote</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Jane" />
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Doe" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="(727) 555-0100" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="jane@email.com" />
+      </div>
+      <div class="form-group">
+        <label>Service Needed</label>
+        <select>
+          <option value="">Select a service...</option>
+          <option>24/7 Emergency Plumbing</option>
+          <option>Water Softener Installation</option>
+          <option>Drain Cleaning</option>
+          <option>Water Heater Repair or Replacement</option>
+          <option>Plumbing Repairs</option>
+          <option>Whole-House Re-Plumbing</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Describe the Issue</label>
+        <textarea placeholder="Tell us what's going on — any detail helps us prepare..."></textarea>
+      </div>
+      <button class="form-submit">Send My Request →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>Elite Plumbing Services, Inc.</strong> — Palm Harbor, FL<br/>
+  19 Lake Shore Dr, Palm Harbor FL 34684 | mike@eliteplumbing.net<br/><br/>
+  <span>© 2024 Elite Plumbing Services, Inc. All rights reserved. Licensed &amp; Insured in Florida.</span>
+</footer>
+
+</body>
+</html>
